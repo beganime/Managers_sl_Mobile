@@ -12,10 +12,11 @@ import {
 import { clearSession, deleteToken, getToken, saveToken } from '../utils/storage';
 
 export const API_SERVER_STORAGE_KEY = 'api_server_base_url';
-export const API_PROXY_BASE_URL = 'https://students-life.ru/api1';
-export const API_PRIMARY_BASE_URL = 'https://manager-sl.ru';
-export const API_BASE_URL = API_PROXY_BASE_URL;
-export const API_BASE_URLS = [API_PROXY_BASE_URL, API_PRIMARY_BASE_URL] as const;
+const API_ENV_BASE_URL = process.env.EXPO_PUBLIC_MANAGER_API_URL?.trim().replace(/\/+$/, '');
+export const API_PROXY_BASE_URL = API_ENV_BASE_URL || 'https://students-life.ru/api1';
+export const API_PRIMARY_BASE_URL = API_ENV_BASE_URL || 'https://manager-sl.ru';
+export const API_BASE_URL = API_PRIMARY_BASE_URL;
+export const API_BASE_URLS = [API_PRIMARY_BASE_URL, API_PROXY_BASE_URL] as const;
 export const API_V1_PREFIX = '/api/v1';
 export const ACCESS_TOKEN_KEY = 'access_token';
 export const REFRESH_TOKEN_KEY = 'refresh_token';
@@ -117,7 +118,7 @@ export async function resetSelectedApiBaseUrl() {
 
 export async function getApiBaseUrls() {
   const selected = await getSelectedApiBaseUrl();
-  return uniqueBaseUrls([selected, API_BASE_URL, API_PRIMARY_BASE_URL]);
+  return uniqueBaseUrls([selected, ...API_BASE_URLS]);
 }
 
 function getMessageFromPayload(data: unknown): string | null {
@@ -353,6 +354,8 @@ export function extractCount<T>(payload: CollectionResponse<T> | unknown): numbe
 function shouldUseCachedGet(path: string, config?: ApiRequestConfig) {
   if (config?.cache === false) return false;
   if (path.includes('/auth/')) return false;
+  // Financial balances and permissions must not come from a stale offline snapshot.
+  if (path.includes('/finance/')) return false;
   return true;
 }
 

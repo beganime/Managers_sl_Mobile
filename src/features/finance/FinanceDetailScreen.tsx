@@ -24,6 +24,8 @@ import { SectionTitle } from '../../components/ui/SectionTitle';
 import { StatusPill } from '../../components/ui/StatusPill';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { theme } from '../../theme/theme';
+import { useAppTheme } from '../../theme/useAppTheme';
+import { useAuth } from '../../store/auth';
 import { ApiListItem } from '../../types';
 import {
   formatEntityDate,
@@ -49,11 +51,13 @@ function getSectionTitle(section: string) {
   if (section === 'expenses') return 'Расход';
   if (section === 'deals') return 'Сделка';
   if (section === 'transactions') return 'Транзакция';
-  return 'Доход';
+  return 'Пополнение офиса';
 }
 
 export function FinanceDetailScreen() {
   const router = useRouter();
+  const appTheme = useAppTheme();
+  const { user } = useAuth();
   const params = useLocalSearchParams<{ section: string; id: string }>();
   const section = params.section || 'incomes';
   const id = params.id;
@@ -116,7 +120,8 @@ export function FinanceDetailScreen() {
     ['status', 'payment_status', 'transaction_type'],
     getEntityString(item, ['is_confirmed']) === 'true' ? 'confirmed' : 'pending'
   );
-  const canConfirm = section === 'incomes' || section === 'expenses';
+  const isAdmin = Boolean(user?.is_superuser || user?.is_staff || user?.role === 'admin');
+  const canConfirm = section === 'incomes' && isAdmin;
   const isConfirmed = statusKey === 'confirmed' || getEntityString(item, ['is_confirmed']) === 'true';
 
   return (
@@ -128,10 +133,10 @@ export function FinanceDetailScreen() {
         parentFallback="/(app)/(tabs)/finance"
       />
 
-      <Card glass style={styles.hero}>
-        <Text style={styles.heroKicker}>ManagerSL finance</Text>
-        <Text style={styles.heroTitle}>{getEntityTitle(item, getSectionTitle(section))}</Text>
-        <Text style={styles.amount}>{getMoneyAmount(item)}</Text>
+      <Card style={styles.hero}>
+        <Text style={[styles.heroKicker, { color: appTheme.colors.primary }]}>ФИНАНСОВАЯ ОПЕРАЦИЯ</Text>
+        <Text style={[styles.heroTitle, { color: appTheme.colors.text }]}>{getEntityTitle(item, getSectionTitle(section))}</Text>
+        <Text style={[styles.amount, { color: section === 'expenses' ? appTheme.colors.danger : appTheme.colors.success }]}>{getMoneyAmount(item)}</Text>
         <View style={styles.pills}>
           <StatusPill
             label={displayFinanceStatus(item, ['status', 'payment_status', 'transaction_type'])}
@@ -159,13 +164,14 @@ export function FinanceDetailScreen() {
         ) : null}
       </Card>
 
-      {section === 'incomes' && !isConfirmed ? (
+      {canConfirm && !isConfirmed ? (
         <Card style={styles.block}>
           <Input
             label="Причина отклонения"
             placeholder="Заполните перед нажатием «Отклонить»"
             value={rejectReason}
             onChangeText={setRejectReason}
+            maxLength={1000}
           />
         </Card>
       ) : null}
@@ -174,15 +180,15 @@ export function FinanceDetailScreen() {
       <View style={styles.metaGrid}>
         <Meta label="Касса" value={getEntityString(item, ['cashbox_name'], 'Не указана')} />
         <Meta label="Клиент" value={getEntityString(item, ['client_name'], 'Не указан')} />
-        <Meta label="Сделка" value={getEntityString(item, ['deal_title'], 'Не указана')} />
-        <Meta label="Менеджер" value={getEntityString(item, ['manager_name', 'employee_name'], 'Не указан')} />
+        <Meta label="Договор" value={getEntityString(item, ['deal_title'], 'Не указан')} />
+        <Meta label="Добавил" value={getEntityString(item, ['manager_name', 'employee_name', 'created_by_name', 'confirmed_by_name'], 'Не указан')} />
         <Meta label="Компания" value={getEntityString(item, ['company_name'], 'Не указана')} />
         <Meta label="Офис" value={getEntityString(item, ['office_name'], 'Не указан')} />
       </View>
 
       <SectionTitle title="Комментарий" />
       <Card style={styles.block}>
-        <Text style={styles.bodyText}>
+        <Text style={[styles.bodyText, { color: appTheme.colors.textMuted }]}>
           {stripHtml(getEntityString(item, ['comment', 'source', 'description'])) || 'Комментарий не заполнен.'}
         </Text>
       </Card>
@@ -193,10 +199,11 @@ export function FinanceDetailScreen() {
 }
 
 function Meta({ label, value }: { label: string; value: string }) {
+  const appTheme = useAppTheme();
   return (
     <Card style={styles.meta}>
-      <Text style={styles.metaLabel}>{label}</Text>
-      <Text style={styles.metaValue}>{value}</Text>
+      <Text style={[styles.metaLabel, { color: appTheme.colors.textMuted }]}>{label}</Text>
+      <Text style={[styles.metaValue, { color: appTheme.colors.text }]}>{value}</Text>
     </Card>
   );
 }

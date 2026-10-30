@@ -378,7 +378,7 @@ export default function ProfileScreen() {
               <QuickLinkCard title="Документы" subtitle="Шаблоны и генерация" icon="document-text-outline" onPress={() => router.push('/(app)/documents' as any)} theme={theme} accent="blue" />
               <QuickLinkCard title="Задачи" subtitle="Мои задачи и статусы" icon="checkbox-outline" onPress={() => router.push('/(app)/tasks' as any)} theme={theme} accent="green" />
               <QuickLinkCard title="Workday" subtitle="Приход и уход" icon="time-outline" onPress={() => router.push('/(app)/workday' as any)} theme={theme} accent="orange" />
-              <QuickLinkCard title="Финансы" subtitle="Платежи, доходы и расходы" icon="wallet-outline" onPress={() => router.push('/(app)/admin-payments' as any)} theme={theme} accent="green" />
+              <QuickLinkCard title="Финансы" subtitle="Доходы, расходы и история" icon="wallet-outline" onPress={() => router.push('/(app)/(tabs)/finance' as any)} theme={theme} accent="green" />
               <QuickLinkCard title="Вузы" subtitle="Каталог университетов" icon="school-outline" onPress={() => router.push('/(app)/catalog' as any)} theme={theme} accent="blue" />
               {isAdmin && (
                 <>

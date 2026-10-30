@@ -515,6 +515,7 @@ export default function WorkdayScreen() {
             <TextInput
               value={reportContent}
               onChangeText={setReportContent}
+              maxLength={1000}
               placeholder="Что было сделано за день"
               placeholderTextColor={theme.textMuted}
               multiline
@@ -527,11 +528,12 @@ export default function WorkdayScreen() {
 
           <View style={styles.reportGrid}>
             <View style={styles.reportField}>
-              <Text style={[styles.fieldLabel, { color: theme.textSecondary }]}>Доход</Text>
+              <Text style={[styles.fieldLabel, { color: theme.textSecondary }]}>Доход за день</Text>
               <View style={[styles.smallInputWrap, { backgroundColor: theme.backgroundSoft, borderColor: theme.border }]}>
                 <TextInput
                   value={reportIncome}
                   onChangeText={setReportIncome}
+                  maxLength={14}
                   placeholder="0"
                   placeholderTextColor={theme.textMuted}
                   keyboardType="numeric"
@@ -541,11 +543,12 @@ export default function WorkdayScreen() {
             </View>
 
             <View style={styles.reportField}>
-              <Text style={[styles.fieldLabel, { color: theme.textSecondary }]}>Расход</Text>
+              <Text style={[styles.fieldLabel, { color: theme.textSecondary }]}>Расход за день</Text>
               <View style={[styles.smallInputWrap, { backgroundColor: theme.backgroundSoft, borderColor: theme.border }]}>
                 <TextInput
                   value={reportExpense}
                   onChangeText={setReportExpense}
+                  maxLength={14}
                   placeholder="0"
                   placeholderTextColor={theme.textMuted}
                   keyboardType="numeric"
@@ -554,6 +557,10 @@ export default function WorkdayScreen() {
               </View>
             </View>
           </View>
+
+          <Text style={[styles.cardSub, { color: theme.textSecondary, marginTop: 10 }]}>
+            Эти суммы нужны только для ежедневного отчёта. Операции по кассе добавляйте во вкладке «Финансы».
+          </Text>
 
           <View style={styles.reportGrid}>
             <View style={styles.reportField}>

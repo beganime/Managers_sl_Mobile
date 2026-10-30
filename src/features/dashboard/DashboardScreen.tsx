@@ -474,7 +474,8 @@ export function DashboardScreen() {
         {isAdmin ? (
           <QuickAction title="Добавить уведомление" icon="notifications-outline" onPress={() => router.push('/(app)/notifications/create' as any)} />
         ) : null}
-        <QuickAction title="Добавить доход" icon="cash-outline" onPress={() => router.push('/(app)/finance-v2/incomes/create' as any)} />
+        <QuickAction title="Доходы и расходы" icon="cash-outline" onPress={() => router.push('/(app)/(tabs)/finance' as any)} />
+        <QuickAction title="Добавить расход" icon="receipt-outline" onPress={() => router.push('/(app)/finance-v2/expenses/create' as any)} />
         <QuickAction title="Добавить задачу" icon="add-circle-outline" onPress={() => router.push('/(app)/tasks-v2/create' as any)} />
         <QuickAction title="Мои отчёты" icon="reader-outline" onPress={() => router.push('/(app)/reports-history' as any)} />
         <QuickAction title="Сервисы" icon="apps-outline" onPress={() => router.push('/(app)/services-hub' as any)} />

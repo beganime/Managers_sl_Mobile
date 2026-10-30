@@ -3,10 +3,9 @@ import { ApiListItem } from '../../types';
 import { getEntityNumber, getEntityString, getStatusLabel } from '../../utils/entity';
 
 export const financeSections = [
-  { label: 'Доходы', value: 'incomes' },
+  { label: 'Пополнения', value: 'incomes' },
   { label: 'Расходы', value: 'expenses' },
-  { label: 'Сделки', value: 'deals' },
-  { label: 'Транзакции', value: 'transactions' },
+  { label: 'История', value: 'transactions' },
 ];
 
 export const incomeStatusOptions = [
@@ -43,7 +42,8 @@ export function financeStatusTone(status: string): StatusTone {
 }
 
 export function displayFinanceStatus(item: ApiListItem, keys: string[]) {
-  const status = getEntityString(item, keys, 'status');
+  const status = getEntityString(item, keys, item.is_confirmed ? 'confirmed' : 'pending');
   const display = getEntityString(item, ['status_display', 'payment_status_display', 'transaction_type_display']);
-  return display || getStatusLabel(status);
+  const labels: Record<string, string> = { confirmed: 'Учтён', pending: 'На проверке', rejected: 'Отклонён' };
+  return display || labels[status] || getStatusLabel(status);
 }

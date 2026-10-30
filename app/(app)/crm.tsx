@@ -343,7 +343,7 @@ export default function CRMScreen() {
               return (
                 <Pressable
                   key={`p-${item.id}`}
-                  onPress={() => router.push('/admin-payments' as any)}
+                  onPress={() => router.push('/(app)/(tabs)/finance' as any)}
                   style={[styles.row, { borderBottomColor: theme.divider }]}
                 >
                   <View>

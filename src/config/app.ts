@@ -1,9 +1,11 @@
+const managerApiUrl = process.env.EXPO_PUBLIC_MANAGER_API_URL?.trim().replace(/\/+$/, '');
+
 export const APP_CONFIG = {
   appName: 'ManagerSL',
   companyName: "Students Life",
-  domain: 'https://students-life.ru/api1',
-  apiBaseUrl: 'https://students-life.ru/api1',
-  apiFallbackBaseUrl: 'https://manager-sl.ru',
+  domain: managerApiUrl || 'https://manager-sl.ru',
+  apiBaseUrl: managerApiUrl || 'https://manager-sl.ru',
+  apiFallbackBaseUrl: managerApiUrl || 'https://students-life.ru/api1',
   supportEmail: 'begenchyagmurow2008@gmail.com',
 };
 

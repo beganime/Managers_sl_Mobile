@@ -118,9 +118,9 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="crm"
         options={{
-          title: 'CRM',
+          title: 'Заявки',
           tabBarLabel: ({ color, focused }) => (
-            <TabLabel title="CRM" color={color} focused={focused} />
+            <TabLabel title="Заявки" color={color} focused={focused} />
           ),
           tabBarIcon: ({ color, focused }) => (
             <TabBarIcon name="people-outline" color={color} focused={focused} />
