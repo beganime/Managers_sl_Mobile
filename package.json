@@ -1,6 +1,6 @@
 {
   "name": "managerssl",
-  "main": "index.js",
+  "main": "index",
   "version": "2.5.0",
   "scripts": {
     "start": "expo start",
