@@ -27,7 +27,7 @@ jobs:
         working-directory: android
         env:
           NODE_ENV: production
-        run: bash gradlew :app:assembleRelease --max-workers=2 -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+        run: bash gradlew :app:assembleRelease --max-workers=2 "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=2g -Dfile.encoding=UTF-8" -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
       - uses: actions/upload-artifact@v4
         with:
           name: ManagerSL-2.5-preview
